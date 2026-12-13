@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kartu Penjaga Rimba — Roguelike Deckbuilder</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div class="hud-left">
+      <span class="hud-title">🌲 KARTU PENJAGA RIMBA</span>
+      <span class="hud-hp"><span class="hpbar small"><span id="hud-hpfill" class="hpfill ok"></span></span> HP <b id="hud-hp">70 / 70</b></span>
+    </div>
+    <div class="hud-mid">
+      <span id="hud-energy" class="hud-energy" title="Energi — 1 orb = 1 kartu seharga 1"></span>
+      <span id="hud-turn" class="hud-turn"></span>
+    </div>
+    <div class="hud-right">
+      <span id="hud-floor">Rimba</span>
+      <span id="hud-gold">◆ 0</span>
+      <button id="hud-deck" title="Lihat deck (D)">Deck 10</button>
+      <button id="hud-mute" title="Suara (M)">♪</button>
+    </div>
+  </header>
+
+  <main id="stage">
+    <section id="screen-title" class="screen active">
+      <div class="title-wrap">
+        <div class="title-badge">ROGUELIKE &nbsp;·&nbsp; DECKBUILDER &nbsp;·&nbsp; 9 LANTAI</div>
+        <h1>KARTU<br>PENJAGA RIMBA</h1>
+        <p class="title-sub">Kegelapan merayap ke dalam hutan. Hanya penjaga — dan deck kartunya — yang bisa mengusirnya. Susun deck-mu, baca niat musuh, dan kalahkan Raja Kegelapan di puncak.</p>
+        <button id="start-btn" class="big-btn">▶ &nbsp;Mulai Petualangan</button>
+        <div class="howto">
+          <div><b>🖱 Klik kartu</b> untuk memainkannya ke musuh yang dipilih</div>
+          <div><b>1–5</b> mainkan kartu · <b>E</b> akhiri giliran · <b>Tab</b> ganti target</div>
+          <div><b>⚔ intent</b> di atas musuh menunjukkan serangannya berikutnya</div>
+          <div><b>✚ peta</b>: pilih jalanmu — pertarungan, elite, istirahat, atau harta</div>
+        </div>
+        <div class="title-deck-label">Deck awalmu:</div>
+        <div id="title-deck" class="title-deck"></div>
+      </div>
+    </section>
+
+    <section id="screen-map" class="screen">
+      <div class="map-head">
+        <h2>PETA RIMBA — pilih jalanmu</h2>
+        <p id="map-info"></p>
+      </div>
+      <div id="map-area"></div>
+      <p id="map-log" class="screen-log"></p>
+    </section>
+
+    <section id="screen-combat" class="screen">
+      <div id="enemies"></div>
+      <div id="combat-mid">
+        <p id="combat-log" class="screen-log"></p>
+        <p id="combat-info" class="muted"></p>
+        <button id="end-turn" class="big-btn small">Akhiri Giliran (E)</button>
+      </div>
+      <div id="hand-wrap">
+        <div id="piles"></div>
+        <div id="hand"></div>
+      </div>
+    </section>
+
+    <section id="screen-reward" class="screen">
+      <div class="center-wrap">
+        <h2 id="reward-title">Pilih 1 kartu</h2>
+        <p id="reward-gold" class="gold-line"></p>
+        <div id="reward-cards" class="reward-cards"></div>
+        <button id="reward-skip" class="ghost-btn">Lewati — lanjut ke peta</button>
+      </div>
+    </section>
+
+    <section id="screen-rest" class="screen">
+      <div class="center-wrap">
+        <h2>✚ &nbsp;Tempat Istirahat</h2>
+        <p>Api unggun berderak di bawah pohon tua. HP-mu sekarang <b id="rest-hp"></b>.</p>
+        <div class="rest-choices">
+          <button id="rest-heal" class="big-btn">✚ Pulih 14 HP</button>
+          <button id="rest-toughen" class="big-btn alt">⬆ Max HP +6</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="screen-victory" class="screen">
+      <div class="center-wrap end">
+        <div class="end-badge win">♛ &nbsp;RIMBA BEBAS!&nbsp; ♛</div>
+        <h2>Kemenangan!</h2>
+        <p>Raja Kegelapan tumbang. Cahaya kembali menyelinap di antara pepohonan — dan penjaga rimba tersenyum.</p>
+        <div id="victory-stats" class="stats"></div>
+        <button id="again-win" class="big-btn">↻ &nbsp;Main Lagi</button>
+      </div>
+    </section>
+
+    <section id="screen-defeat" class="screen">
+      <div class="center-wrap end">
+        <div class="end-badge lose">☠ &nbsp;RIMBA MENELANMU&nbsp; ☠</div>
+        <h2>Kalah…</h2>
+        <p>Kegelapan menelan penjaga kali ini. Tapi rimba selalu memberi kesempatan kedua — deck baru, jalan baru.</p>
+        <div id="defeat-stats" class="stats"></div>
+        <button id="again-lose" class="big-btn">↻ &nbsp;Coba Lagi</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="floaters"></div>
+  <div id="deck-overlay"></div>
+  <p id="status" role="status" aria-live="polite"></p>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
